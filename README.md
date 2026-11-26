@@ -75,17 +75,18 @@ Hybrid loop: the classical computer prepares data and optimises angles (gamma, b
 | 6 | Sample, filter feasible, pick lowest physical cost | `sample_best_feasible` |
 | 7 | Baselines: brute force, greedy, fixed timer | `brute_force`, `greedy`, `naive_schedule` |
 | 8 | Plots + metrics | `demo.py` |
-| **Next (stretch)** | Run on IBM hardware: `QiskitRuntimeService` + `SamplerV2`, transpile, `resilience_level=1`; add CVaR; add Streamlit UI; add QSVM soil-moisture classifier | — |
+| 9 | Interactive Streamlit UI: editable farm, qubit map, live circuit, run button, "beat the quantum computer" game | `app.py` |
+| **Next (stretch)** | Run on IBM hardware: `QiskitRuntimeService` + `SamplerV2`, transpile, `resilience_level=1`; add CVaR; add QSVM soil-moisture classifier | — |
 
 ## 5. Final demonstration — what we show the judges (≈3–5 min)
 
+Slides: `Quantum_Irrigation_Hackathon.pptx` (7 slides, speaker notes with timings, ~2.5 min). Live demo: the Streamlit UI.
+
 1. **Story (30 s):** "Water, energy, and heat-stress fight each other. Fixed timers ignore tariffs and evaporation."
-2. **Show the farm:** 4 zones × 3 slots, tariff & evaporation per slot, 2 pipeline conflicts → 12 qubits.
-3. **Show the mapping:** QUBO → Ising → QAOA circuit (`res.circuit.draw()`); mention the assertion that QUBO and Ising energies match.
-4. **Run `python demo.py` live** and point to `results/demo.png`:
-   - Left: fixed-timer vs QAOA schedule heat-map.
-   - Centre: training convergence toward the exact optimum.
-   - Right: probability mass concentrated on the optimal/feasible bitstrings vs uniform random.
+2. **Tab 1 - The farm:** pick the *Heatwave* preset; 4 zones × 3 slots, tariff & evaporation per slot, 2 pipeline conflicts → 12 qubits.
+3. **Tab 2 - Quantum model:** qubit map, QUBO matrix and the real QAOA circuit; mention the assertion that QUBO and Ising energies match.
+4. **Tab 3 - Run and results:** click *Run quantum optimisation* (~15-30 s; start it during the intro). Point to cost/water saved, the three schedules, training curve and probability shift. Invite a judge to try *Can you beat the quantum computer?*
+   - Backup without the UI: `python demo.py` writes `results/demo.png` (schedule heat-map, training convergence, probability mass on optimal bitstrings vs uniform random).
 5. **Numbers from our verified run:**
 
 | Metric | Result |
@@ -96,6 +97,8 @@ Hybrid loop: the classical computer prepares data and optimises angles (gamma, b
 | P(optimal schedule) vs random | 0.0085 vs 0.000244 (**×35**) |
 | P(feasible plan) vs random | 12.0 % vs 0.4 % |
 | P(optimal) as depth p = 1→2→3 | 0.0042 → 0.0059 → 0.0085 (improves with depth) |
+
+UI scenario results (p=2, 3 restarts): Normal day 18.96 EUR (32.1 % below fixed timer); Heatwave 31.72 EUR (13.2 % below fixed timer, 5.1 m³ less water lost); Rainy afternoon 10.04 EUR. QAOA matched the exact optimum in all three.
 
 6. **Honest close (30 s):** "QAOA matches the exact optimum here; we claim a validated pipeline, not advantage.
    Next: IBM hardware, decomposition for 100+ zones, CVaR, QML demand prediction."
@@ -112,6 +115,8 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py     # interactive UI (opens http://localhost:8501)
 python demo.py                     # command-line demo + charts in results/
 ```
+
+Limits: zones × slots ≤ 12 (full statevector simulation). The UI runs on a local Qiskit simulator; no IBM account needed.
 
 **Interactive UI ([`app.py`](app.py))** - four tabs for the live demo:
 1. **The farm** - pick a preset (normal day / heatwave / rainy afternoon) or edit zones, tariffs, evaporation and pipeline conflicts.
