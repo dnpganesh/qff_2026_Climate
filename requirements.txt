@@ -3,4 +3,6 @@ qiskit-aer
 numpy
 scipy
 matplotlib
-
+pandas
+streamlit
+pylatexenc

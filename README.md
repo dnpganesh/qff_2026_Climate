@@ -108,9 +108,16 @@ Hybrid loop: the classical computer prepares data and optimises angles (gamma, b
 
 ## Quick start
 ```
-python -m pip install qiskit qiskit-aer numpy scipy matplotlib
-python demo.py
+python -m pip install -r requirements.txt
+python -m streamlit run app.py     # interactive UI (opens http://localhost:8501)
+python demo.py                     # command-line demo + charts in results/
 ```
+
+**Interactive UI ([`app.py`](app.py))** - four tabs for the live demo:
+1. **The farm** - pick a preset (normal day / heatwave / rainy afternoon) or edit zones, tariffs, evaporation and pipeline conflicts.
+2. **Quantum model** - qubit map, QUBO matrix and the real Qiskit QAOA circuit: how the farm becomes a quantum problem.
+3. **Run and results** - one click runs QAOA; compares fixed timer, greedy and quantum; shows cost breakdown, training curve, probability shift, and a "can you beat the quantum computer?" game.
+4. **Why quantum?** - scaling, honest status, roadmap.
 
 ---
 
